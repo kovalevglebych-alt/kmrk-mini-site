@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стоит ли идти в 10 класс или выбрать колледж после 9 класса? — КМРК</title>
+<meta name="description" content="Разбираем честно: когда стоит идти в 10 класс, а когда колледж — лучший выбор. И почему морское направление стоит рассмотреть отдельно.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1e35;
+    --deep: #0d2b47;
+    --mid: #1a4a72;
+    --accent: #e8a234;
+    --light-accent: #f5c878;
+    --white: #f5f0e8;
+    --gray: #8899aa;
+    --light-bg: #f0f4f8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--light-bg); color: #1a2a3a; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(11,30,53,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,162,52,0.2);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .nav-back { color: rgba(245,240,232,0.7); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-back:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: var(--navy); padding: 10px 24px; border-radius: 2px; font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .article-hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--deep) 100%);
+    padding: 140px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .article-hero::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+    background: var(--light-bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .article-meta { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .article-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 900; color: var(--white);
+    max-width: 800px; line-height: 1.15; margin-bottom: 24px;
+  }
+  .article-hero-sub { color: rgba(245,240,232,0.65); font-size: 18px; max-width: 600px; line-height: 1.7; }
+
+  .article-body { max-width: 800px; margin: 0 auto; padding: 80px 24px 60px; }
+
+  .article-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700; color: var(--navy);
+    margin: 56px 0 20px; line-height: 1.2;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(232,162,52,0.3);
+  }
+  .article-body p { font-size: 17px; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
+
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .pros, .cons {
+    padding: 28px; border-radius: 4px;
+  }
+  .pros { background: #e8f5e9; border-left: 4px solid #4caf50; }
+  .cons { background: #fff8e1; border-left: 4px solid #ffc107; }
+  .pros h3, .cons h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+  .pros h3 { color: #2e7d32; }
+  .cons h3 { color: #f57f17; }
+  .pros ul, .cons ul { list-style: none; }
+  .pros ul li, .cons ul li { font-size: 15px; line-height: 1.6; padding: 6px 0; color: #1a2a3a; padding-left: 20px; position: relative; }
+  .pros ul li::before { content: '✓'; position: absolute; left: 0; color: #4caf50; font-weight: 700; }
+  .cons ul li::before { content: '→'; position: absolute; left: 0; color: #ffc107; font-weight: 700; }
+
+  .highlight-box {
+    background: var(--navy); color: var(--white);
+    padding: 36px 40px; border-radius: 4px;
+    margin: 40px 0;
+    border-left: 4px solid var(--accent);
+  }
+  .highlight-box p { color: rgba(245,240,232,0.85); margin-bottom: 0; }
+  .highlight-box strong { color: var(--accent); }
+
+  .cta-block {
+    background: linear-gradient(135deg, var(--mid), var(--deep));
+    padding: 48px 40px; border-radius: 4px;
+    text-align: center; margin: 60px 0;
+  }
+  .cta-block h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); margin-bottom: 12px; }
+  .cta-block p { color: rgba(245,240,232,0.7); font-size: 16px; margin-bottom: 28px; }
+  .btn-primary {
+    background: var(--accent); color: var(--navy);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+    display: inline-block; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--light-accent); transform: translateY(-2px); }
+
+  .breadcrumb { padding: 100px 60px 0; font-size: 14px; color: var(--gray); }
+  .breadcrumb a { color: var(--mid); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+
+  footer {
+    background: var(--navy); padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(232,162,52,0.15);
+    margin-top: 40px;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent); font-weight: 700; }
+  .footer-info { color: var(--gray); font-size: 14px; text-align: center; line-height: 1.8; }
+  .footer-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .footer-links a { color: var(--gray); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .article-hero { padding: 100px 24px 60px; }
+    .article-body { padding: 48px 24px 40px; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .breadcrumb { padding: 80px 24px 0; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+    .footer-links { align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">КМРК</a>
+  <a href="index.html" class="nav-back">← На главную</a>
+  <a href="index.html#form" class="nav-cta">Записаться</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Главная</a> → Статья
+</div>
+
+<section class="article-hero">
+  <div class="article-meta">Статья · Выбор после 9 класса</div>
+  <h1>Стоит ли идти в 10 класс или выбрать колледж после 9 класса?</h1>
+  <p class="article-hero-sub">Разбираем оба варианта честно, без давления — чтобы вы могли принять решение осознанно</p>
+</section>
+
+<div class="article-body">
+
+  <h2>Выбор, который делают тысячи школьников каждый год</h2>
+  <p>После 9 класса перед каждым школьником встаёт один и тот же вопрос: идти в 10 класс и готовиться к ЕГЭ или выбрать колледж и получить специальность раньше? Однозначного ответа нет — всё зависит от целей, интересов и того, насколько чётко человек понимает, чего хочет от будущего.</p>
+  <p>В этой статье мы разбираем оба варианта объективно — без цели убедить вас поступить именно в КМРК. Наша задача — помочь вам разобраться в логике выбора.</p>
+
+  <h2>Когда 10 класс — правильный выбор</h2>
+  <p>Продолжить обучение в школе имеет смысл в нескольких ситуациях. Во-первых, если вы точно планируете поступать в конкретный вуз и уже знаете, куда именно. Во-вторых, если ваша будущая профессия требует высшего образования без альтернатив — например, медицина, юриспруденция или архитектура. В-третьих, если вам нужно больше времени на выбор и вы не готовы принимать серьёзное решение прямо сейчас.</p>
+  <div class="pros-cons">
+    <div class="pros">
+      <h3>Плюсы 10 класса</h3>
+      <ul>
+        <li>Больше времени на выбор профессии</li>
+        <li>Возможность поступить в любой вуз</li>
+        <li>Привычная среда и друзья</li>
+        <li>Ещё 2 года на взросление</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h3>Минусы 10 класса</h3>
+      <ul>
+        <li>2 года без конкретной специальности</li>
+        <li>Стресс ЕГЭ в конце</li>
+        <li>Конкуренция при поступлении в вуз</li>
+        <li>Нет практических навыков</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Когда колледж — более логичный путь</h2>
+  <p>Колледж стоит рассмотреть, если вам интересна конкретная профессия и вы хотите начать её осваивать как можно раньше. Или если вы не уверены в ЕГЭ и хотите избежать этого стресса. А ещё — если вам важны практические навыки, а не только теоретическая база.</p>
+  <p>Важный момент: многие колледжи дают возможность поступить в вуз после выпуска — без ЕГЭ. Это значит, что колледж — не тупик, а альтернативный путь к высшему образованию, нередко менее стрессовый.</p>
+  <div class="pros-cons">
+    <div class="pros">
+      <h3>Плюсы колледжа</h3>
+      <ul>
+        <li>Конкретная специальность уже в 18–19 лет</li>
+        <li>Практические навыки с первого года</li>
+        <li>Нет стресса ЕГЭ</li>
+        <li>Можно поступить в вуз без ЕГЭ</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h3>Что стоит учесть</h3>
+      <ul>
+        <li>Решение нужно принимать раньше</li>
+        <li>Важно правильно выбрать направление</li>
+        <li>Не все вузы принимают без ЕГЭ</li>
+        <li>Среда и формат отличаются от школы</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Почему морское направление стоит рассмотреть отдельно</h2>
+  <p>Морские специальности — одно из немногих направлений, где уже в 18–20 лет можно зарабатывать значительно выше среднего. Специалисты морской отрасли востребованы как в России, так и за рубежом. Диплом КМРК признаётся международными морскими организациями — это открывает двери в крупные судоходные компании.</p>
+  <p>При этом Калининград — морской регион с развитой портовой инфраструктурой, где морские специальности востребованы особенно высоко. Если вы живёте здесь и вам интересна эта сфера — стоит хотя бы изучить её подробнее.</p>
+
+  <div class="highlight-box">
+    <p><strong>Ключевой вопрос:</strong> не «10 класс или колледж», а «знаю ли я, чего хочу?». Если ответ — нет, то спешить с поступлением в любое место не стоит. Если есть интерес к конкретной сфере — лучше проверить его на практике, чем угадывать.</p>
+  </div>
+
+  <h2>Как понять, подходит ли вам морская профессия</h2>
+  <p>Самый простой способ — попробовать до поступления. КМРК проводит 3-дневные курсы морской практики для школьников 8–9 классов: вы работаете на тренажёрах судовождения, знакомитесь с форматом обучения изнутри и понимаете, интересно ли вам это направление — без обязательств и рисков.</p>
+  <p>Многие приходят с сомнениями и уходят с чётким ответом — в ту или иную сторону. И это тоже ценный результат.</p>
+
+  <div class="cta-block">
+    <h3>Попробуйте морскую профессию до поступления</h3>
+    <p>3-дневные курсы морской практики КМРК для школьников 8–9 классов. Тренажёры, специальности, реальный опыт — без обязательств.</p>
+    <a href="index.html#form" class="btn-primary">Узнать подробнее о курсах →</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">КМРК</div>
+  <div class="footer-info">
+    Калининградский морской рыбопромышленный колледж<br>
+    Калининград · kmrk.ru
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Главная страница</a>
+    <a href="https://kmrk.ru" target="_blank">Официальный сайт</a>
+    <a href="index.html#form">Записаться на курс</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курсы морской практики для школьников в Калининграде — КМРК</title>
+<meta name="description" content="3-дневные курсы морской практики для школьников 8–9 классов на базе КМРК. Тренажёры судовождения, знакомство с профессией до поступления. Калининград.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1e35;
+    --deep: #0d2b47;
+    --mid: #1a4a72;
+    --accent: #e8a234;
+    --light-accent: #f5c878;
+    --white: #f5f0e8;
+    --gray: #8899aa;
+    --light-bg: #f0f4f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(11,30,53,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,162,52,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,0.75); text-decoration: none;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: var(--navy);
+    padding: 10px 24px; border-radius: 2px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--light-accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,74,114,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,162,52,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0b1e35 0%, #0d2b47 50%, #0b1e35 100%);
+  }
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 180px; overflow: hidden;
+  }
+  .hero-waves svg { width: 100%; height: 100%; }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,162,52,0.15);
+    border: 1px solid rgba(232,162,52,0.4);
+    color: var(--accent);
+    padding: 6px 16px; border-radius: 2px;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 44px;
+    max-width: 560px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.6s 0.45s ease both; }
+  .btn-primary {
+    background: var(--accent); color: var(--navy);
+    padding: 16px 36px; border-radius: 2px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+    letter-spacing: 0.5px; transition: all 0.2s;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--light-accent); border-color: var(--light-accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 16px 36px; border-radius: 2px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    border: 2px solid rgba(245,240,232,0.3);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 32px;
+    z-index: 2;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 900;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 600; color: var(--gray);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .stat-divider {
+    width: 1px; height: 40px;
+    background: rgba(232,162,52,0.25);
+    margin: 0 auto;
+  }
+
+  /* PROBLEM */
+  .problem {
+    background: var(--light-bg);
+    color: var(--navy);
+    padding: 100px 60px;
+  }
+  .section-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--mid);
+    margin-bottom: 16px;
+  }
+  .problem h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--navy);
+    margin-bottom: 24px; max-width: 600px;
+    line-height: 1.2;
+  }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; margin-top: 20px;
+  }
+  .problem-text { font-size: 17px; line-height: 1.8; color: #334; }
+  .problem-text p { margin-bottom: 20px; }
+  .problem-cards { display: flex; flex-direction: column; gap: 16px; }
+  .problem-card {
+    background: white; border-left: 4px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 4px 4px 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .problem-card strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 6px; }
+  .problem-card span { color: #556; font-size: 14px; line-height: 1.6; }
+
+  /* FORMAT */
+  .format {
+    background: var(--deep);
+    padding: 100px 60px;
+  }
+  .format h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .format-sub { color: var(--gray); font-size: 17px; margin-bottom: 60px; max-width: 600px; line-height: 1.7; }
+  .days-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .day-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 32px;
+    border-top: 3px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .day-card:hover { background: rgba(255,255,255,0.08); border-top-color: var(--accent); }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 900;
+    color: rgba(232,162,52,0.15);
+    line-height: 1; margin-bottom: 16px;
+  }
+  .day-title {
+    font-size: 18px; font-weight: 700;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  .day-items { list-style: none; }
+  .day-items li {
+    color: rgba(245,240,232,0.75);
+    font-size: 15px; line-height: 1.6;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-left: 16px; position: relative;
+  }
+  .day-items li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--accent); font-size: 12px;
+  }
+
+  /* ADVANTAGES */
+  .advantages { background: var(--navy); padding: 100px 60px; }
+  .advantages h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 60px;
+  }
+  .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .adv-card {
+    padding: 36px 28px;
+    border: 1px solid rgba(232,162,52,0.15);
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .adv-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .adv-card:hover { border-color: rgba(232,162,52,0.4); transform: translateY(-4px); }
+  .adv-card:hover::before { opacity: 1; }
+  .adv-icon { font-size: 36px; margin-bottom: 20px; }
+  .adv-title { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+  .adv-text { font-size: 15px; color: var(--gray); line-height: 1.7; }
+
+  /* REVIEWS */
+  .reviews { background: var(--deep); padding: 100px 60px; }
+  .reviews h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 60px;
+  }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    padding: 32px 28px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative;
+  }
+  .review-quote {
+    font-size: 48px; line-height: 1;
+    color: var(--accent); opacity: 0.4;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 16px;
+  }
+  .review-text { font-size: 15px; line-height: 1.8; color: rgba(245,240,232,0.8); margin-bottom: 24px; }
+  .review-author { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
+  .review-role { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  /* PRICE */
+  .price-section { background: var(--light-bg); color: var(--navy); padding: 100px 60px; }
+  .price-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .price-sub { color: #556; font-size: 17px; margin-bottom: 60px; }
+  .price-card {
+    background: white; max-width: 520px;
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.12);
+  }
+  .price-header {
+    background: var(--navy); padding: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .price-name { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--white); font-weight: 700; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--accent); font-weight: 900; line-height: 1; }
+  .price-per { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .price-body { padding: 40px; }
+  .price-includes { list-style: none; margin-bottom: 32px; }
+  .price-includes li {
+    padding: 10px 0; border-bottom: 1px solid #eee;
+    font-size: 15px; color: #334;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .price-includes li::before { content: '✓'; color: var(--mid); font-weight: 700; }
+
+  /* FAQ */
+  .faq { background: var(--navy); padding: 100px 60px; }
+  .faq h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 60px;
+  }
+  .faq-list { max-width: 800px; }
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .faq-q {
+    padding: 24px 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; font-weight: 600; color: var(--white);
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--accent); }
+  .faq-q span { color: var(--accent); font-size: 24px; transition: transform 0.3s; }
+  .faq-item.open .faq-q span { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--gray); font-size: 16px; line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 24px; }
+
+  /* FORM */
+  .form-section {
+    background: linear-gradient(135deg, var(--mid) 0%, var(--deep) 100%);
+    padding: 100px 60px;
+    text-align: center;
+  }
+  .form-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 48px);
+    font-weight: 900; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .form-sub { color: rgba(245,240,232,0.7); font-size: 18px; margin-bottom: 48px; }
+  .form-wrap { max-width: 520px; margin: 0 auto; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-input {
+    width: 100%; padding: 16px 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px; color: var(--white);
+    font-size: 16px; font-family: 'Source Sans 3', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input::placeholder { color: rgba(245,240,232,0.4); }
+  .form-input:focus { border-color: var(--accent); }
+  .form-btn {
+    width: 100%; padding: 18px;
+    background: var(--accent); color: var(--navy);
+    border: none; border-radius: 2px;
+    font-size: 18px; font-weight: 700; cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: 0.5px;
+    transition: all 0.2s; margin-top: 8px;
+  }
+  .form-btn:hover { background: var(--light-accent); transform: translateY(-2px); }
+  .form-note { color: rgba(245,240,232,0.4); font-size: 13px; margin-top: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: #070f1a; padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(232,162,52,0.15);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--accent); font-weight: 700;
+  }
+  .footer-info { color: var(--gray); font-size: 14px; text-align: center; line-height: 1.8; }
+  .footer-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .footer-links a { color: var(--gray); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* INFO PAGE LINK */
+  .info-link-section {
+    background: var(--navy); padding: 60px;
+    border-top: 1px solid rgba(232,162,52,0.1);
+  }
+  .info-link-card {
+    background: rgba(232,162,52,0.06);
+    border: 1px solid rgba(232,162,52,0.2);
+    border-radius: 4px; padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 900px; margin: 0 auto;
+  }
+  .info-link-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--white); margin-bottom: 8px;
+  }
+  .info-link-text p { color: var(--gray); font-size: 15px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 80px; }
+    .hero-stats { display: none; }
+    .problem, .format, .advantages, .reviews, .price-section, .faq, .form-section { padding: 60px 24px; }
+    .problem-grid, .days-grid, .adv-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+    .footer-links { align-items: center; }
+    .info-link-section { padding: 40px 24px; }
+    .info-link-card { flex-direction: column; gap: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">КМРК</div>
+  <ul class="nav-links">
+    <li><a href="#format">Программа</a></li>
+    <li><a href="#advantages">Преимущества</a></li>
+    <li><a href="#price">Стоимость</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="info.html">Статья</a></li>
+  </ul>
+  <a href="#form" class="nav-cta">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Калининград · КМРК · Школьникам 8–9 классов</div>
+    <h1>Курсы <span>морской практики</span> для школьников в Калининграде</h1>
+    <p class="hero-sub">Попробуйте морскую профессию ещё до поступления — познакомьтесь с тренажёрами, форматом обучения и возможностями КМРК за 3 дня</p>
+    <div class="hero-btns">
+      <a href="#form" class="btn-primary">Записаться на курс</a>
+      <a href="#format" class="btn-outline">Программа курса</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Дня практики</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Лет КМРК</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Специальностей</div>
+    </div>
+  </div>
+  <div class="hero-waves">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 C360,160 720,0 1080,80 C1260,120 1380,60 1440,80 L1440,180 L0,180 Z" fill="#f0f4f8" opacity="0.08"/>
+      <path d="M0,120 C480,60 960,160 1440,100 L1440,180 L0,180 Z" fill="#f0f4f8" opacity="0.05"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-tag">Почему это важно</div>
+  <h2>Куда идти после 9 класса?</h2>
+  <div class="problem-grid">
+    <div class="problem-text">
+      <p>После 9 класса многие школьники и их родители оказываются в ситуации неопределённости. Идти в 10 класс и готовиться к ЕГЭ? Или выбрать колледж и получить реальную специальность раньше?</p>
+      <p>Если вам интересно море, техника и практические профессии — не нужно гадать. Именно для этого мы разработали короткий формат морских курсов: чтобы вы могли принять решение спокойно и осознанно, без риска потерять год.</p>
+      <a href="info.html" style="color: var(--mid); font-weight: 700; font-size: 15px;">Читать: стоит ли идти в 10 класс? →</a>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card">
+        <strong>Боитесь ошибиться с выбором?</strong>
+        <span>Курс позволяет проверить интерес к морской профессии до поступления — без обязательств</span>
+      </div>
+      <div class="problem-card">
+        <strong>Непонятно, что за профессия?</strong>
+        <span>Вы увидите тренажёры, поговорите с преподавателями и поймёте, как выглядит обучение изнутри</span>
+      </div>
+      <div class="problem-card">
+        <strong>Родители сомневаются?</strong>
+        <span>После курса у вас будет конкретный аргумент: «Я попробовал — мне подходит»</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section class="format" id="format">
+  <div class="section-tag" style="color: var(--accent); opacity: 0.8;">Программа</div>
+  <h2>Что вас ждёт на курсе</h2>
+  <p class="format-sub">3-дневная программа на базе КМРК для школьников 8–9 классов. Никакой скучной теории — только практика и знакомство с реальной профессией.</p>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-num">01</div>
+      <div class="day-title">Знакомство с КМРК</div>
+      <ul class="day-items">
+        <li>Экскурсия по колледжу и инфраструктуре</li>
+        <li>Знакомство с морскими специальностями</li>
+        <li>Встреча с преподавателями-практиками</li>
+        <li>Введение в морское дело</li>
+      </ul>
+    </div>
+    <div class="day-card">
+      <div class="day-num">02</div>
+      <div class="day-title">Тренажёры и оборудование</div>
+      <ul class="day-items">
+        <li>Работа на тренажёрах судовождения</li>
+        <li>Навигация и основы управления судном</li>
+        <li>Знакомство с лабораториями КМРК</li>
+        <li>Практические задания в группе</li>
+      </ul>
+    </div>
+    <div class="day-card">
+      <div class="day-num">03</div>
+      <div class="day-title">Морская профессия изнутри</div>
+      <ul class="day-items">
+        <li>Встреча с выпускниками КМРК</li>
+        <li>Разбор карьерных путей</li>
+        <li>Вопросы об обучении и поступлении</li>
+        <li>Итоги и сертификат участника</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages" id="advantages">
+  <div class="section-tag" style="color: var(--gray);">Почему КМРК</div>
+  <h2>Преимущества обучения в КМРК</h2>
+  <div class="adv-grid">
+    <div class="adv-card">
+      <div class="adv-icon">⚓</div>
+      <div class="adv-title">Практика на парусниках</div>
+      <div class="adv-text">Студенты КМРК проходят практику на легендарных парусниках «Крузенштерн» и «Седов» — уникальный опыт, которого нет ни в одном другом колледже региона</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🎓</div>
+      <div class="adv-title">15 специальностей</div>
+      <div class="adv-text">Больше, чем у любого конкурента в Калининградской области. Если одно направление не подойдёт — всегда есть альтернативы внутри одного учреждения</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🏛️</div>
+      <div class="adv-title">Поступление в вуз без ЕГЭ</div>
+      <div class="adv-text">Выпускники КМРК могут поступить в БГАРФ и КГТУ без сдачи ЕГЭ — по результатам внутренних испытаний</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🔬</div>
+      <div class="adv-title">18 собственных лабораторий</div>
+      <div class="adv-text">Всё оборудование — на территории КМРК. Студенты не тратят время на дорогу и могут практиковаться в удобное время</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🌍</div>
+      <div class="adv-title">Международный диплом</div>
+      <div class="adv-text">Диплом КМРК признаётся международными морскими организациями. Выпускники работают в Maersk, Sovcomflot и других крупных компаниях</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">👥</div>
+      <div class="adv-title">35 000+ выпускников</div>
+      <div class="adv-text">За 50+ лет работы КМРК подготовил тысячи специалистов морской отрасли. Это живое сообщество, которое помогает с карьерой</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-tag" style="color: var(--accent); opacity: 0.8;">Отзывы</div>
+  <h2>Что говорят студенты и выпускники</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Преподаватели очень компетентные и готовы помочь каждому студенту. Практика на судах помогает применить знания на деле — это бесценный опыт.</p>
+      <div class="review-author">Александр, выпускник 2023</div>
+      <div class="review-role">Специальность: Судовождение</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Учебные мастерские и лаборатории оснащены современным оборудованием. Диплом хорошо принимают на рынке труда — устроился уже через месяц после выпуска.</p>
+      <div class="review-author">Дмитрий, выпускник 2022</div>
+      <div class="review-role">Специальность: Эксплуатация судовых машин</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Обучение построено так, что даже студенты без профильного опыта осваивают программу. Атмосфера дружная, коллектив мотивирует на учёбу.</p>
+      <div class="review-author">Мария, студентка 3 курса</div>
+      <div class="review-role">Специальность: Технология рыбы</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section" id="price">
+  <div class="section-tag">Стоимость</div>
+  <h2>Условия участия</h2>
+  <p class="price-sub">Прозрачная цена, никаких скрытых платежей</p>
+  <div class="price-card">
+    <div class="price-header">
+      <div>
+        <div class="price-name">Курс морской практики</div>
+        <div style="color: var(--gray); font-size: 14px; margin-top: 6px;">3 дня · группа до 15 человек</div>
+      </div>
+      <div>
+        <div class="price-amount">15 000 ₽</div>
+        <div class="price-per">за одного участника</div>
+      </div>
+    </div>
+    <div class="price-body">
+      <ul class="price-includes">
+        <li>3 дня занятий на базе КМРК</li>
+        <li>Работа на тренажёрах судовождения</li>
+        <li>Экскурсия по лабораториям</li>
+        <li>Встреча с преподавателями и выпускниками</li>
+        <li>Сертификат участника</li>
+        <li>Материалы о специальностях КМРК</li>
+      </ul>
+      <a href="#form" class="btn-primary" style="display: block; text-align: center;">Записаться на курс</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2>Часто задаваемые вопросы</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Можно ли прийти без опыта?
+        <span>+</span>
+      </div>
+      <div class="faq-a">Да. Курс рассчитан на школьников, которые только знакомятся с морской сферой и не имеют специальной подготовки. Никаких предварительных знаний не требуется — мы начинаем с самого начала.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Для какого возраста подходят курсы?
+        <span>+</span>
+      </div>
+      <div class="faq-a">Основная аудитория — школьники 8–9 классов (13–15 лет), которые выбирают дальнейший путь после школы. Если вы учитесь в другом классе, но хотите попробовать — уточните у нас напрямую.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Нужно ли точно знать, что хочу стать моряком?
+        <span>+</span>
+      </div>
+      <div class="faq-a">Нет. Курс создан именно для тех, кто ещё не уверен. Его цель — помочь проверить интерес и понять, подходит ли вам это направление, до поступления. Многие приходят с сомнениями и уходят с чётким решением.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Что даст участие в курсе?
+        <span>+</span>
+      </div>
+      <div class="faq-a">Вы познакомитесь с форматом обучения в КМРК, поработаете на учебных тренажёрах, узнаете о морских специальностях от практикующих преподавателей и сможете принять взвешенное решение о поступлении.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Как записаться?
+        <span>+</span>
+      </div>
+      <div class="faq-a">Заполните форму ниже на этой странице. Мы свяжемся с вами в течение одного рабочего дня и расскажем о ближайших датах проведения курса.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form">
+  <h2>Записаться на курс</h2>
+  <p class="form-sub">Оставьте заявку — мы свяжемся с вами в течение одного рабочего дня</p>
+  <div class="form-wrap">
+    <div class="form-row">
+      <input class="form-input" type="text" placeholder="Имя школьника">
+      <input class="form-input" type="tel" placeholder="Телефон родителя">
+    </div>
+    <input class="form-input" type="text" placeholder="Класс (например: 9 класс)" style="width:100%; margin-bottom: 16px;">
+    <button class="form-btn" onclick="submitForm()">Записаться на курс →</button>
+    <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+  </div>
+</section>
+
+<!-- INFO LINK -->
+<section class="info-link-section">
+  <div class="info-link-card">
+    <div class="info-link-text">
+      <h3>Не уверены — идти в 10 класс или в колледж?</h3>
+      <p>Читайте нашу статью: разбираем оба варианта честно, без давления</p>
+    </div>
+    <a href="info.html" class="btn-primary">Читать статью →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">КМРК</div>
+  <div class="footer-info">
+    Калининградский морской рыбопромышленный колледж<br>
+    Калининград, ул. Молодёжная, 6 · kmrk.ru
+  </div>
+  <div class="footer-links">
+    <a href="https://kmrk.ru" target="_blank">Официальный сайт</a>
+    <a href="https://vk.com/kmrk_professionalitet" target="_blank">ВКонтакте</a>
+    <a href="#form">Записаться на курс</a>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+function submitForm() {
+  alert('Спасибо! Мы свяжемся с вами в течение одного рабочего дня.');
+}
+</script>
+</body>
+</html>
